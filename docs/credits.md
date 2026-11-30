@@ -18,4 +18,4 @@ Codex assisted with implementation, explanations, testing and documentation. The
 
 ## Demonstrated status
 
-The learning simulator and live quote previews have been exercised locally. Real-money execution remains gated and requires a funded end-to-end test. The current continuation also requires deployment before it can be demonstrated at a public Vercel URL.
+The continuation is deployed at [hodlings.vercel.app](https://hodlings.vercel.app). Discovery, live quote previews and a complete simulated buy-and-sell journey have been verified on that deployment. Adaptive exercises have been verified locally, and the owner reported successful Google Gmail authorization on the deployment. Real-money execution remains gated and requires a funded end-to-end test. xAI matching and ElevenLabs spoken summaries are optional, and were not used in the verified public walkthrough.
