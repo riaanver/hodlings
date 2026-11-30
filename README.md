@@ -1,4 +1,10 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Hodlings guided investing continuation
+
+Hodlings began as a team-built hackathon prototype for discovering investments through familiar brands. This branch extends that foundation with goal-based lessons, live True Markets Gateway quote previews, a complete simulated buy-and-sell journey, execution debriefs and a browser-local learning journal.
+
+The shared foundation and contributors are credited in [Project origins and contributions](docs/credits.md). The original team repository is [evu725/holdings](https://github.com/evu725/holdings).
+
+Live quote previews work with configured Gateway access. Real-money trading is gated pending durable storage, eligibility and recovery setup, followed by a funded end-to-end test. See [the quote integration guide](docs/gateway-quotes.md) and [the trade journey guide](docs/trade-journey.md).
 
 ## Getting Started
 

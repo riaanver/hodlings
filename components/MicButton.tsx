@@ -12,13 +12,13 @@ export default function MicButton({ listening, disabled, onClick }: MicButtonPro
       disabled={disabled}
       aria-label={listening ? "Stop listening" : "Start talking"}
       aria-pressed={listening}
-      className="relative grid size-[clamp(5rem,min(30vw,17vh),12rem)] place-items-center rounded-full bg-mic text-card shadow-[0_0_0_6px_rgb(242_92_78/0.15),0_0_0_14px_rgb(242_92_78/0.07)] transition-transform hover:scale-[1.03] active:scale-95 disabled:cursor-not-allowed disabled:opacity-50 focus-visible:outline-4 focus-visible:outline-offset-4 focus-visible:outline-ink"
+      className="primary-action relative grid size-20 place-items-center rounded-full shadow-[0_0_0_7px_#5374ff24,0_0_0_15px_#5374ff13,0_0_48px_#395bf459] transition-transform hover:scale-105 active:scale-95 disabled:cursor-not-allowed disabled:opacity-50 sm:size-24"
     >
       {listening && (
-        <span aria-hidden className="absolute inset-0 animate-ping rounded-full bg-mic/30" />
+        <span aria-hidden className="absolute inset-0 rounded-full bg-signal/25 motion-safe:animate-ping" />
       )}
       {listening ? (
-        <span aria-hidden className="relative size-[32%] rounded-md bg-card" />
+        <span aria-hidden className="relative size-[30%] rounded-sm bg-white" />
       ) : (
         <svg
           aria-hidden

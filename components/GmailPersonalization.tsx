@@ -13,7 +13,7 @@ async function api<T>(path: string, method = "POST", body?: object): Promise<T> 
   if (!response.ok) throw new Error(typeof data.error === "string" ? data.error : data.error?.message ?? "Request failed. Please try again.");
   return data;
 }
-const button = "rounded-xl bg-ink px-5 py-3 font-medium text-paper disabled:opacity-50 disabled:cursor-not-allowed";
+const button = "primary-action rounded-lg px-5 py-3 font-medium disabled:opacity-50 disabled:cursor-not-allowed";
 
 type Props = {
   onBrandsChange?: (brands: string[]) => void;

@@ -55,38 +55,46 @@ export default function SayItFlow() {
   function startOver() { if (busy || listening) return; reset(); setReviewing(false); }
   return (
     <div className="page-wash flex min-h-dvh flex-col">
-      <header className="flex w-full items-center justify-between gap-4 px-[clamp(1rem,4vw,3rem)] py-[clamp(0.75rem,2.5vh,1.5rem)]">
+      <header className="border-b border-rule bg-paper/85">
+        <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-x-5 gap-y-3 px-5 py-4 sm:px-8">
         <button
           type="button"
           onClick={startOver}
           disabled={busy || listening}
           aria-label="hodlings, start over"
-          className="font-serif text-[clamp(1.75rem,3vw,2.25rem)] hover:text-faded"
+          className="flex items-center gap-2.5 text-xl font-semibold tracking-tight hover:text-signal"
         >
+          <span className="grid size-8 place-items-center rounded-lg border border-signal/30 bg-blush text-signal" aria-hidden="true"><svg viewBox="0 0 24 24" className="size-5" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round"><path d="M4 12h3l2-5 4 10 2-5h5" /></svg></span>
           hodlings
         </button>
-        <LiveClock />
+        <nav aria-label="Main navigation" className="flex flex-wrap items-center gap-x-5 gap-y-2 text-sm text-faded">
+          <Link href="/practice" className="hover:text-ink">Practice</Link>
+          <Link href="/trade" className="hover:text-ink">Trade journey</Link>
+          <Link href="/saved" className="hover:text-ink">Saved discoveries</Link>
+        </nav>
+        <div className="hidden lg:block"><LiveClock /></div>
+        </div>
       </header>
 
       <main
-        className={`mx-auto flex w-full max-w-6xl flex-1 flex-col items-center px-[clamp(1rem,4vw,3rem)] py-[2vh] text-center ${
-          phase === "idle" ? "justify-center" : ""
-        }`}
+        className="mx-auto w-full max-w-7xl flex-1 px-5 pb-12 pt-10 sm:px-8 lg:pt-16"
       >
-        <h1
-          className={`max-w-5xl text-balance font-serif leading-[1.05] transition-all duration-500 ${
-            phase === "idle"
-              ? "text-[clamp(1.5rem,min(8.5vw,7.5vh),7rem)]"
-              : "text-3xl sm:text-4xl"
-          }`}
-        >
-          You already invest your time in these companies.{" "}
-          <span className="block italic">Now see which ones you can own.</span>
-        </h1>
+        <div className={phase === "idle" ? "grid items-center gap-10 lg:grid-cols-[1fr_0.9fr] lg:gap-16" : "mx-auto max-w-4xl"}>
+          {phase === "idle" && <section aria-labelledby="discovery-title">
+            <p className="mb-5 font-mono text-xs font-medium uppercase tracking-[0.19em] text-signal">Investing discovery · Built for beginners</p>
+            <h1 id="discovery-title" className="max-w-xl text-balance text-[clamp(2.65rem,5.4vw,5.15rem)] font-semibold leading-[1.01] tracking-[-0.055em]">Discover the brands <span className="text-signal">behind your day.</span></h1>
+            <p className="mt-6 max-w-lg text-base leading-relaxed text-faded sm:text-lg">Say or type the brands you use. Find the companies behind them, then practice reading a trade before putting money on the line.</p>
+            <Link href="/practice" className="primary-action mt-7 inline-flex items-center gap-3 rounded-lg px-5 py-3 text-sm font-medium">Practice your first trade <span aria-hidden="true">→</span></Link>
+          </section>}
 
-        {phase !== "results" && (
-          <div className="mt-[calc(3vh+14px)] flex flex-col items-center gap-[calc(1.25vh+14px)]">
-            {/* The extra 14px above and below leaves room for the mic's outer ring. */}
+        {phase !== "results" && <section aria-label="Discover companies" className="discovery-panel flex min-w-0 flex-col items-center rounded-2xl border border-rule p-5 text-center sm:p-8">
+          <div className="flex w-full items-center justify-between gap-3 border-b border-rule pb-4 text-left">
+            <h2 className="text-base font-semibold">Brand discovery</h2>
+            <span className="rounded-full border border-rule bg-paper/60 px-2.5 py-1 font-mono text-[10px] uppercase tracking-wider text-faded">Voice or text</span>
+          </div>
+        {phase !== "loading" && (
+          <div className="relative flex w-full flex-col items-center gap-6 pt-11">
+            <div aria-hidden="true" className="signal-field pointer-events-none absolute inset-x-0 top-1 h-44" />
             <MicButton
               listening={phase === "listening"}
               disabled={busy || speechSupported === false}
@@ -98,15 +106,15 @@ export default function SayItFlow() {
           </div>
         )}
 
-        {phase !== "results" && <p className="mt-3 max-w-xl font-mono text-xs text-faded">
+        {phase !== "loading" && <p className="mt-3 max-w-sm text-xs leading-relaxed text-faded">
           {speechSupported === false ? "Voice input is unavailable here. Type below or try Chrome or Edge." : "Your browser may send audio to its speech recognition provider. Listening starts only when you press the mic."}
         </p>}
-        <p role="status" aria-live="polite" className="mt-4 max-w-xl font-mono text-sm">{notice}</p>
+        <p role="status" aria-live="polite" className={notice ? "mt-4 max-w-xl text-sm text-signal" : "sr-only"}>{notice}</p>
 
         {phase === "idle" && (
           <>
             <form
-              className="mt-[3vh] flex w-full max-w-xl items-center border-b border-ink/30 focus-within:border-ink"
+              className="mt-6 flex w-full items-center gap-2 rounded-lg border border-rule bg-paper/75 p-1.5 focus-within:border-signal"
               onSubmit={(e) => {
                 e.preventDefault();
                 findStocks(typed);
@@ -121,12 +129,12 @@ export default function SayItFlow() {
                 maxLength={2000}
                 onChange={(e) => setTyped(e.target.value)}
                 placeholder="or type it: “I watch Netflix…”"
-                className="min-w-0 flex-1 bg-transparent py-2 font-mono text-[clamp(0.8125rem,1.3vw,1rem)] placeholder:text-faded focus:outline-none"
+                className="min-w-0 flex-1 bg-transparent px-2 py-2 text-sm placeholder:text-faded focus:outline-none"
               />
               <button
                 type="submit"
                 aria-label="Find my stocks"
-                className="px-2 font-mono text-lg hover:text-faded disabled:opacity-30"
+                className="primary-action grid size-9 shrink-0 place-items-center rounded-md text-lg disabled:opacity-40"
                 disabled={!discoveryText(typed, emailBrands)}
               >
                 →
@@ -143,7 +151,7 @@ export default function SayItFlow() {
                     key={example}
                     type="button"
                     onClick={() => findStocks(example)}
-                    className="rounded-full border border-ink/20 bg-card px-4 py-[clamp(0.375rem,1vh,0.5rem)] text-[clamp(0.8125rem,1.3vw,1rem)] hover:border-ink"
+                    className="rounded-full border border-rule bg-paper/50 px-3 py-1.5 text-xs text-faded hover:border-signal/50 hover:text-ink"
                   >
                     {example}
                   </button>
@@ -190,7 +198,7 @@ export default function SayItFlow() {
               <button
                 type="submit"
                 disabled={!discoveryText(transcript, emailBrands)}
-                className="rounded-sm bg-ink px-5 py-3 font-mono text-sm text-paper hover:bg-ink/85 disabled:opacity-40"
+                className="primary-action rounded-lg px-5 py-3 text-sm font-medium disabled:opacity-40"
               >
                 Find my stocks →
               </button>
@@ -221,15 +229,19 @@ export default function SayItFlow() {
             )}
           </div>
         )}
+        </section>}
 
         {phase === "results" && result && (
-          <div className="mt-10 w-full text-left">
+          <section className="w-full text-left" aria-labelledby="results-title">
+            <p className="mb-3 font-mono text-xs uppercase tracking-widest text-signal">Discovery results</p>
+            <h1 id="results-title" className="mb-6 text-4xl font-semibold tracking-tight sm:text-5xl">Companies to explore</h1>
+            <p role="status" className="text-sm text-signal">{notice}</p>
             <p className="font-mono text-xs uppercase tracking-[0.2em] text-faded">
               You said
             </p>
             <p className="mt-1 font-mono text-sm">&ldquo;{transcript}&rdquo;</p>
 
-            <p className="mt-6 font-serif text-3xl leading-tight" aria-live="polite">
+            <p className="mt-4 text-lg leading-relaxed text-faded" aria-live="polite">
               {result.spokenSummary}
             </p>
 
@@ -260,12 +272,22 @@ export default function SayItFlow() {
             >
               ← Start over
             </button>
-          </div>
+          </section>
         )}
+        </div>
+        {phase === "idle" && <section aria-label="How Hodlings works" className="mt-12 grid divide-y divide-rule border-y border-rule sm:grid-cols-3 sm:divide-x sm:divide-y-0 lg:mt-16">
+          {[
+            ["01", "Discover", "Start with a brand you already know."],
+            ["02", "Practice", "Learn what a quote and fees mean."],
+            ["03", "Review", "Read a simulated fill and rehearse an exit."],
+          ].map(([number, title, description]) => <div key={number} className="flex gap-4 py-5 sm:px-4 lg:px-6">
+            <span className="pt-0.5 font-mono text-xs text-signal">{number}</span>
+            <div><h2 className="text-sm font-semibold">{title}</h2><p className="mt-1 text-xs leading-relaxed text-faded">{description}</p></div>
+          </div>)}
+        </section>}
       </main>
 
       <footer className="mx-auto mb-6 w-full max-w-3xl space-y-3 px-[clamp(1rem,4vw,3rem)] text-center font-mono text-xs text-faded">
-        <Link href="/saved" className="inline-block underline underline-offset-4">Saved discoveries</Link>
         {!!emailBrands.length && <p>{emailBrands.length} reviewed Gmail {emailBrands.length === 1 ? "brand" : "brands"} included. <button type="button" disabled={busy || listening} onClick={() => { changeEmailBrands([]); setReviewing(true); }} className="underline disabled:opacity-40">Clear</button></p>}
         {catalogSource && <p>{catalogSource === "live" ? "● Live True Markets catalog · refreshes every 60s" : catalogSource === "fallback" ? "Saved catalog · live connection unavailable" : "Catalog connection unavailable"}</p>}
         <p>Reviewed input may be sent to Grok. Educational discovery, not investment advice.</p>

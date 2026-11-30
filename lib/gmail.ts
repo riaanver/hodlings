@@ -12,7 +12,8 @@ export function gmailConfig() {
   const key = process.env.GMAIL_SESSION_KEY ?? "";
   const origin = process.env.APP_ORIGIN ?? "http://localhost:3000";
   const url = new URL(origin);
-  if (url.origin !== origin || (url.protocol !== "https:" && !(process.env.NODE_ENV !== "production" && url.protocol === "http:" && ["localhost", "127.0.0.1"].includes(url.hostname)))) throw new Error("Invalid APP_ORIGIN");
+  // Loopback HTTP also supports local production demos; public deployments use HTTPS.
+  if (url.origin !== origin || (url.protocol !== "https:" && !(url.protocol === "http:" && ["localhost", "127.0.0.1"].includes(url.hostname)))) throw new Error("Invalid APP_ORIGIN");
   return { clientId, clientSecret, key, origin, redirectUri: `${origin}/api/gmail/callback`, configured: Boolean(clientId && clientSecret && /^[a-f0-9]{64}$/i.test(key)) };
 }
 export function cookieOptions(maxAge: number) {

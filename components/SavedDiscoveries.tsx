@@ -14,7 +14,7 @@ export default function SavedDiscoveries() {
   }, []);
   return <main className="min-h-screen bg-paper px-5 py-10 text-ink"><div className="mx-auto max-w-3xl space-y-6">
     <Link href="/" className="font-mono text-sm underline">← Back to discovery</Link>
-    <h1 className="font-serif text-5xl">Your saved discoveries</h1>
+    <h1 className="font-semibold tracking-tight text-5xl">Your saved discoveries</h1>
     <p className="text-faded">Up to 20 recent discoveries, stored only in this browser on this device. Clearing browser data removes them.</p>
     <p className="font-mono text-xs text-faded">These are saved snapshots. Check the current catalog before acting; availability may change.</p>
     <p role="status" className="font-mono text-sm">{error}</p>
@@ -23,7 +23,7 @@ export default function SavedDiscoveries() {
         try { setItems(removeSaved(localStorage, item.id)); setError(""); }
         catch { setError("Could not remove this discovery. Please try again."); }
       }}>Remove</button></div>
-      {item.companies.map((company, index) => <div key={`${company.symbol}-${index}`} className="border-t border-rule py-3"><h2 className="font-serif text-2xl">{company.company} <span className="font-mono text-sm text-faded">{company.symbol}</span></h2><p className="mt-2 text-sm">{company.why}</p></div>)}
+      {item.companies.map((company, index) => <div key={`${company.symbol}-${index}`} className="border-t border-rule py-3"><h2 className="font-semibold tracking-tight text-2xl">{company.company} <span className="font-mono text-sm text-faded">{company.symbol}</span></h2><p className="mt-2 text-sm">{company.why}</p></div>)}
     </article>)}
     <p className="font-mono text-xs text-faded">Educational discovery only, not investment advice.</p>
   </div></main>;

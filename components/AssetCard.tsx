@@ -1,13 +1,14 @@
 "use client";
 
 import { useState } from "react";
+import Link from "next/link";
 import type { MatchedAsset } from "@/lib/types.frontend";
 
 export default function AssetCard({ asset }: { asset: MatchedAsset }) {
   const [open, setOpen] = useState(false);
 
   return (
-    <article className="rounded-sm border border-rule bg-card p-5">
+    <article className="rounded-xl border border-rule bg-card p-5">
       <div className="flex items-start">
         <div className="min-w-0 flex-1">
           <div className="flex items-center justify-between gap-2">
@@ -44,6 +45,8 @@ export default function AssetCard({ asset }: { asset: MatchedAsset }) {
       >
         {open ? "Hide details" : "View details"}
       </button>
+      <Link href={{ pathname: "/practice", query: { symbol: asset.symbol, assetId: asset.assetId } }} className="ml-4 inline-block font-mono text-xs text-signal underline underline-offset-4 hover:text-ink">Learn with a live quote →</Link>
+      <Link href={{ pathname: "/trade", query: { symbol: asset.symbol, assetId: asset.assetId } }} className="mt-4 block font-mono text-xs text-signal underline underline-offset-4">Walk through buying and selling →</Link>
 
       {open && (
         <div className="mt-3 border-t border-dashed border-rule pt-3">
@@ -55,13 +58,6 @@ export default function AssetCard({ asset }: { asset: MatchedAsset }) {
             <dt className="text-faded">Venue</dt>
             <dd>{asset.venue}</dd>
           </dl>
-          <button
-            type="button"
-            disabled
-            className="mt-3 w-full cursor-not-allowed rounded-sm border border-ink/30 py-2 font-mono text-xs uppercase tracking-widest text-faded"
-          >
-            Trade · Demo mode
-          </button>
         </div>
       )}
     </article>

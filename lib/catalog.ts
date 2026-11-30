@@ -14,7 +14,7 @@ export type CatalogSnapshot = { assets: Asset[]; source: "live" | "fallback" };
 export async function getCatalogSnapshot(): Promise<CatalogSnapshot> {
   try {
     const response = await fetch(LIVE_CATALOG_URL, {
-      next: { revalidate: 60 },
+      cache: "no-store",
       signal: AbortSignal.timeout(8000),
     });
 
@@ -45,7 +45,7 @@ export async function getCatalogSnapshot(): Promise<CatalogSnapshot> {
       )
       .map((row: Asset) => ({
         ...row,
-        issuer: issuerFor(row.chain),
+        issuer: row.issuer || issuerFor(row.chain),
       }))
       .sort((a: Asset, b: Asset) =>
         a.symbol.localeCompare(b.symbol),

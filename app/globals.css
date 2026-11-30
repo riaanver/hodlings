@@ -1,17 +1,18 @@
 @import "tailwindcss";
 
-/* Minimal palette: paper and ink. Coral is only for the mic; soft green is only for the "Tradeable" badge. */
+/* Midnight surfaces with cobalt actions and blue highlights. */
 :root {
-  --paper: #f4efe6;
-  --card: #fbf8f2;
-  --ink: #1a1714;
-  --mic: #f25c4e;
-  --blush: #f8e4da;
-  --blush-deep: #f6d6cb;
-  --sage: #dcebdf;
-  --sage-ink: #1f5c43;
-  --faded: #6f675f;
-  --rule: #d9d0c3;
+  color-scheme: dark;
+  --paper: #080a10;
+  --card: #111623;
+  --ink: #f4f6ff;
+  --mic: #3d5cf4;
+  --blush: #19274a;
+  --sage: #123029;
+  --sage-ink: #91e8bc;
+  --faded: #a8b3ca;
+  --rule: #2c364d;
+  --signal: #78ceff;
 }
 
 @theme inline {
@@ -24,9 +25,9 @@
   --color-sage-ink: var(--sage-ink);
   --color-faded: var(--faded);
   --color-rule: var(--rule);
+  --color-signal: var(--signal);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
-  --font-serif: var(--font-instrument-serif);
 }
 
 body {
@@ -34,9 +35,33 @@ body {
   color: var(--ink);
 }
 
-/* Warm wash: cream at the top fading to soft blush at the bottom of the page. */
 .page-wash {
-  background: linear-gradient(180deg, var(--paper) 0%, var(--blush) 70%, var(--blush-deep) 100%);
+  background: radial-gradient(ellipse 70% 48% at 76% 22%, #172342 0%, transparent 85%), var(--paper);
+}
+
+.discovery-panel {
+  background: linear-gradient(155deg, #161e30 0%, #101521 65%);
+  box-shadow: 0 24px 75px #0005, inset 0 1px 0 #ffffff08;
+}
+
+.signal-field {
+  background: radial-gradient(ellipse at center, #395bf433, transparent 68%),
+    repeating-linear-gradient(90deg, transparent 0 23px, #78ceff13 23px 24px),
+    repeating-linear-gradient(0deg, transparent 0 23px, #78ceff13 23px 24px);
+  mask-image: radial-gradient(ellipse closest-side, black 28%, transparent 100%);
+}
+
+.primary-action {
+  background-color: var(--mic);
+  color: #fff;
+  transition: background-color 150ms ease;
+}
+
+.primary-action:hover:not(:disabled) { background-color: #526df7; }
+
+:where(button, a, input, textarea):focus-visible {
+  outline: 2px solid var(--signal);
+  outline-offset: 4px;
 }
 
 /* Scrolling symbol strip at the bottom of the page. The list is rendered twice so -50% loops seamlessly. */
@@ -50,7 +75,11 @@ body {
 }
 
 .ticker-track {
-  animation: ticker 40s linear infinite;
+  animation: ticker 120s linear infinite;
+}
+
+.ticker-track:hover {
+  animation-play-state: paused;
 }
 
 /* Blinking cursor while the transcript "prints". */
